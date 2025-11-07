@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prezentacja produktów</title>
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    width: 80%;
+    max-width: 900px;
+  }
+  .tile {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .tile:hover {
+    transform: scale(1.05);
+    background-color: #e6f0ff;
+  }
+  .back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 1.2em;
+    cursor: pointer;
+    width: 250px;
+    margin: 0 auto;
+    transition: 0.3s;
+  }
+  .button:hover {
+    background: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<div id="main" class="grid">
+  <div class="tile" onclick="openCategory('tomografy')">Tomografy</div>
+  <div class="tile" onclick="openCategory('rtg')">RTG</div>
+</div>
+
+<div id="category" style="display:none;">
+  <a class="back" onclick="goBack()">← Wróć</a>
+  <div class="content">
+    <h1 id="catTitle"></h1>
+    <button class="button" id="pdfBtn">Zobacz PDF</button>
+    <button class="button" id="videoBtn">Zobacz video</button>
+  </div>
+</div>
+
+<script>
+let currentCategory = '';
+
+function openCategory(cat) {
+  currentCategory = cat;
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('category').style.display = 'flex';
+  document.getElementById('catTitle').innerText = cat.charAt(0).toUpperCase() + cat.slice(1);
+}
+
+function goBack() {
+  document.getElementById('category').style.display = 'none';
+  document.getElementById('main').style.display = 'grid';
+}
+
+document.getElementById('pdfBtn').onclick = () => {
+  window.location.href = `materiały/${currentCategory}/katalog.pdf`;
+};
+document.getElementById('videoBtn').onclick = () => {
+  window.location.href = `materiały/${currentCategory}/film.mp4`;
+};
+</script>
+
+</body>
+</html>
